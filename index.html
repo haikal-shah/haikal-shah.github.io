@@ -3,188 +3,2110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
     <title>Haikal Shah</title>
-    <link rel="icon" type="image/x-icon" href="/image/HaikalShah_White.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space+Mono">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("portfolio-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            console.warn("Could not read the saved theme preference.", error);
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --color-background: #111;
+            --color-foreground: #fff;
+            --color-muted: #d0d0d0;
+            --color-surface: #fff;
+            --color-ink: #111;
+            --color-image-background: #f2f0ec;
+            --color-outline: rgba(255, 255, 255, 0.55);
+            --color-shadow: rgba(0, 0, 0, 0.3);
+            --color-nav-background: rgba(255, 255, 255, 0.92);
+            --color-nav-foreground: #111;
+            --color-nav-muted: #444;
+            --color-nav-border: rgba(17, 17, 17, 0.16);
+            --color-nav-hover: rgba(17, 17, 17, 0.08);
+            --color-nav-shadow: rgba(0, 0, 0, 0.24);
+            --color-nav-contact-background: #111;
+            --color-nav-contact-foreground: #fff;
+            --color-contact-surface: #fff;
+            --color-contact-foreground: #111;
+            --color-contact-muted: #555;
+            --color-contact-action-background: #111;
+            --color-contact-action-foreground: #fff;
+            --color-contact-outline: rgba(17, 17, 17, 0.25);
+            --color-education-card: rgba(255, 255, 255, 0.04);
+            --color-toggle-track: #555;
+            --color-hero-foreground: #fff;
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --color-background: #f3f1ed;
+            --color-foreground: #171717;
+            --color-muted: #555;
+            --color-surface: #fff;
+            --color-ink: #111;
+            --color-image-background: #efede9;
+            --color-outline: rgba(17, 17, 17, 0.3);
+            --color-shadow: rgba(0, 0, 0, 0.12);
+            --color-nav-background: rgba(17, 17, 17, 0.92);
+            --color-nav-foreground: #fff;
+            --color-nav-muted: #ddd;
+            --color-nav-border: rgba(255, 255, 255, 0.2);
+            --color-nav-hover: rgba(255, 255, 255, 0.12);
+            --color-nav-shadow: rgba(0, 0, 0, 0.12);
+            --color-nav-contact-background: #fff;
+            --color-nav-contact-foreground: #111;
+            --color-contact-surface: #111;
+            --color-contact-foreground: #fff;
+            --color-contact-muted: #d0d0d0;
+            --color-contact-action-background: #fff;
+            --color-contact-action-foreground: #111;
+            --color-contact-outline: rgba(255, 255, 255, 0.35);
+            --color-education-card: rgba(17, 17, 17, 0.04);
+            --color-toggle-track: #777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: auto;
+            scroll-padding-top: 6rem;
+        }
+
+        body {
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            background: var(--color-background);
+            color: var(--color-foreground);
+        }
+
+        section[id] {
+            scroll-margin-top: 6rem;
+        }
+
+        .site-header {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            z-index: 20;
+            width: min(76rem, calc(100% - 2rem));
+            transform: translateX(-50%);
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.2rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-nav-border);
+            border-radius: 999px;
+            background: var(--color-nav-background);
+            box-shadow: 0 0.75rem 2rem var(--color-nav-shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .site-brand {
+            display: inline-flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 0.7rem;
+            margin-left: 0.5rem;
+            color: var(--color-nav-foreground);
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .site-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            margin-left: auto;
+        }
+
+        .site-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .nav-compact {
+            display: none;
+        }
+
+        .site-nav-links a {
+            display: inline-flex;
+            min-height: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.6rem 0.85rem;
+            border-radius: 999px;
+            color: var(--color-nav-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .contact-link-icon {
+            width: 1rem;
+            height: 1rem;
+            flex: none;
+        }
+
+        .site-nav-links a:hover,
+        .site-nav-links a:focus-visible {
+            background: var(--color-nav-hover);
+            color: var(--color-nav-foreground);
+        }
+
+        .site-nav-links .site-nav-contact {
+            margin-left: 0.25rem;
+            background: var(--color-nav-contact-background);
+            color: var(--color-nav-contact-foreground);
+        }
+
+        .site-nav-links .site-nav-contact:hover,
+        .site-nav-links .site-nav-contact:focus-visible {
+            background: var(--color-nav-muted);
+            color: var(--color-nav-contact-foreground);
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            min-height: 2.5rem;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid var(--color-nav-border);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--color-nav-foreground);
+            font: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 160ms ease, border-color 160ms ease;
+        }
+
+        .theme-toggle:hover,
+        .theme-toggle:focus-visible {
+            background: var(--color-nav-hover);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 0.2rem;
+        }
+
+        .theme-toggle-track {
+            display: inline-flex;
+            width: 2rem;
+            height: 1.15rem;
+            align-items: center;
+            padding: 0.15rem;
+            border-radius: 999px;
+            background: var(--color-toggle-track);
+        }
+
+        .theme-toggle-thumb {
+            width: 0.85rem;
+            height: 0.85rem;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 160ms ease;
+        }
+
+        .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+            transform: translateX(0.85rem);
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            min-width: 2.5rem;
+            min-height: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            border: 1px solid var(--color-nav-border);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--color-nav-foreground);
+            font: inherit;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 160ms ease;
+        }
+
+        .mobile-nav-toggle:hover,
+        .mobile-nav-toggle:focus-visible {
+            background: var(--color-nav-hover);
+        }
+
+        .mobile-nav-toggle:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 0.2rem;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: 100vh;
+            min-height: 100svh;
+            place-items: center;
+            padding: 2rem;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url("assets/image/heroBG.png") center / cover no-repeat;
+        }
+
+        .hero-board-line {
+            position: absolute;
+            z-index: 2;
+            bottom: -2rem;
+            left: 0;
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            align-items: flex-end;
+            gap: clamp(0.25rem, 1vw, 1rem);
+            padding: 0 2rem;
+            overflow-x: clip;
+            pointer-events: none;
+        }
+
+        .hero-board-line img {
+            display: block;
+            position: relative;
+            width: clamp(6.5rem, calc(14.285vw + 0.75rem), 16rem);
+            height: auto;
+            justify-self: center;
+            object-fit: contain;
+            filter: drop-shadow(0 1.1rem 1.1rem rgba(0, 0, 0, 0.42));
+            user-select: none;
+        }
+
+        .hero-board-line img:nth-child(odd) {
+            z-index: 2;
+        }
+
+        .hero-board-line img:nth-child(7n + 6) {
+            z-index: 1;
+        }
+
+        .hero-board-line img:nth-child(7n + 7) {
+            z-index: 3;
+        }
+
+        .hero-board-line img:nth-child(1) { transform: rotate(-8deg) translateY(1.5rem); }
+        .hero-board-line img:nth-child(2) { transform: rotate(6deg) translateY(0.25rem); }
+        .hero-board-line img:nth-child(3) { transform: rotate(-5deg) translateY(1.25rem); }
+        .hero-board-line img:nth-child(4) { transform: rotate(8deg) translateY(0.5rem); }
+        .hero-board-line img:nth-child(5) { transform: rotate(-7deg) translateY(1.5rem); }
+        .hero-board-line img:nth-child(6) { transform: rotate(5deg) translateY(0.25rem); }
+        .hero-board-line img:nth-child(7) { transform: rotate(-6deg) translateY(1.25rem); }
+        .hero-board-line img:nth-child(4) {
+            z-index: 4;
+            transform: rotate(12deg) translateY(0.75rem) scale(1.3);
+        }
+
+        .hero-board-line .hero-board-repeat {
+            display: none;
+        }
+
+        @media (min-width: 120rem) {
+            .hero-board-line {
+                grid-template-columns: repeat(14, minmax(0, 1fr));
+                gap: 0.5rem;
+                padding: 0 3rem;
+            }
+
+            .hero-board-line .hero-board-repeat {
+                display: block;
+            }
+
+            .hero-board-line img {
+                width: clamp(9rem, 9vw, 13rem);
+            }
+
+            .hero-board-line img:nth-child(8) { transform: rotate(7deg) translateY(1rem); }
+            .hero-board-line img:nth-child(9) { transform: rotate(-6deg) translateY(0.25rem); }
+            .hero-board-line img:nth-child(10) { transform: rotate(5deg) translateY(1.25rem); }
+            .hero-board-line img:nth-child(11) { transform: rotate(-8deg) translateY(0.5rem); }
+            .hero-board-line img:nth-child(12) { transform: rotate(6deg) translateY(1.5rem); }
+            .hero-board-line img:nth-child(13) { transform: rotate(-5deg) translateY(0.25rem); }
+            .hero-board-line img:nth-child(14) { transform: rotate(8deg) translateY(1.25rem); }
+
+        }
+
+        @media (min-width: 42rem) and (max-width: 64rem) {
+            .hero-board-line {
+                bottom: 0;
+            }
+        }
+
+        .about,
+        .education,
+        .portfolio,
+        .projects,
+        .services,
+        .contact {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content,
+        .education-content,
+        .portfolio-content,
+        .projects-content,
+        .services-content,
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            z-index: 5;
+            bottom: 10rem;
+            left: 50%;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.7rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(17, 17, 17, 0.7);
+            color: #fff;
+            text-decoration: none;
+            transform: translateX(-50%);
+            transition: background-color 160ms ease, border-color 160ms ease;
+            backdrop-filter: blur(12px);
+        }
+
+        .scroll-cue-icon {
+            width: 1rem;
+            height: 1.25rem;
+            flex: none;
+            transition: transform 160ms ease;
+        }
+
+        @media (max-height: 50rem) {
+            .hero-board-line img {
+                max-height: 30vh;
+            }
+
+            .scroll-cue {
+                bottom: 5rem;
+            }
+        }
+
+        @media (max-height: 30rem) {
+            .scroll-cue {
+                display: none;
+            }
+        }
+
+        .scroll-cue:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 0.4rem;
+        }
+
+        .scroll-cue-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+        }
+
+        .scroll-cue:hover {
+            border-color: rgba(255, 255, 255, 0.65);
+            background: rgba(17, 17, 17, 0.9);
+        }
+
+        .scroll-cue:hover .scroll-cue-icon {
+            transform: translateY(0.1rem);
+        }
+
+        @media (min-width: 120rem) {
+            .scroll-cue {
+                left: 25%;
+            }
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-location {
+            margin: 1rem 0 0;
+            color: var(--color-hero-foreground);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--color-hero-foreground);
+            font-size: clamp(2.5rem, 9vw, 7rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            text-align: center;
+        }
+
+        .about {
+            display: grid;
+            place-items: center;
+            padding: clamp(4rem, 8vw, 7rem) 2rem;
+            background: var(--color-background);
+            color: var(--color-foreground);
+            text-align: center;
+        }
+
+        .about-content {
+            width: 100%;
+            max-width: 54rem;
+        }
+
+        .about h2 {
+            margin: 0 0 1.5rem;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .about p {
+            max-width: 46rem;
+            margin: 0 auto;
+            color: var(--color-foreground);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.7;
+        }
+
+        .about-subheading {
+            margin: 3rem 0 1.25rem;
+            font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .organization-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+        }
+
+        .organization-logos li {
+            display: grid;
+            flex: 0 1 calc((100% - 3rem) / 4);
+            min-height: 6rem;
+            place-items: center;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            background: var(--color-surface);
+        }
+
+        .organization-logos img {
+            display: block;
+            width: 100%;
+            height: 4rem;
+            max-width: 9rem;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .personal-qualities {
+            margin: clamp(3rem, 6vw, 5rem) auto 0;
+        }
+
+        .personal-qualities h3 {
+            margin: 0 0 1.75rem;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            letter-spacing: -0.03em;
+        }
+
+        .personal-qualities-content {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            align-items: center;
+            gap: clamp(1.5rem, 4vw, 3rem);
+        }
+
+        .personal-qualities-polaroid {
+            width: 100%;
+            max-width: 20rem;
+            margin: 0 auto;
+            padding: 1rem 1rem 1.25rem;
+            transform: rotate(-2deg);
+            background: var(--color-surface);
+            color: var(--color-ink);
+            box-shadow: 0 1rem 2rem var(--color-shadow);
+        }
+
+        .personal-qualities-polaroid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .personal-qualities-polaroid figcaption {
+            margin-top: 0.9rem;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .about .personal-qualities-copy {
+            max-width: 38rem;
+            margin: 0;
+            text-align: left;
+        }
+
+        .personal-quality-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.75rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .personal-quality-tags li {
+            padding: 0.65rem 0.95rem;
+            border: 1px solid var(--color-ink);
+            border-radius: 999px;
+            background: var(--color-surface);
+            box-shadow: 0 0.35rem 0.9rem var(--color-shadow);
+            color: var(--color-ink);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .personal-quality-tags li:nth-child(even) {
+            border-color: var(--color-surface);
+            background: var(--color-ink);
+            color: var(--color-surface);
+        }
+
+        .personal-quality-tags li:nth-child(3n + 1) {
+            transform: rotate(-2deg);
+        }
+
+        .personal-quality-tags li:nth-child(3n + 2) {
+            border-radius: 0.65rem;
+            transform: rotate(1.5deg);
+        }
+
+        .personal-quality-tags li:hover {
+            transform: translateY(-3px) rotate(0);
+            box-shadow: 0 0.6rem 1.2rem var(--color-shadow);
+        }
+
+        .portfolio {
+            padding: clamp(4rem, 8vw, 7rem) 2rem;
+            background: var(--color-background);
+            color: var(--color-foreground);
+        }
+
+        .portfolio-content {
+            width: 100%;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .portfolio h2 {
+            margin: 0;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            text-align: center;
+        }
+
+        .portfolio-list {
+            display: grid;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            display: grid;
+            grid-template-areas: "photo details";
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            align-items: center;
+            gap: clamp(2rem, 7vw, 5rem);
+        }
+
+        .portfolio-item:nth-child(even) {
+            grid-template-areas: "details photo";
+        }
+
+        .portfolio-polaroid {
+            grid-area: photo;
+            width: 100%;
+            max-width: 24rem;
+            margin: 0 auto;
+            padding: 1rem 1rem 1.25rem;
+            background: var(--color-surface);
+            color: var(--color-ink);
+            box-shadow: 0 1rem 2rem var(--color-shadow);
+        }
+
+        .portfolio-polaroid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            padding: 1.5rem;
+            background: var(--color-image-background);
+            object-fit: contain;
+        }
+
+        .portfolio-polaroid figcaption {
+            margin-top: 0.9rem;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .portfolio-details {
+            grid-area: details;
+        }
+
+        .portfolio-company {
+            margin: 0 0 0.5rem;
+            color: var(--color-muted);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .portfolio-details h3 {
+            margin: 0;
+            font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+            letter-spacing: -0.03em;
+        }
+
+        .portfolio-period {
+            margin: 0.75rem 0;
+            color: var(--color-muted);
+            font-size: 1rem;
+        }
+
+        .portfolio-description {
+            max-width: 36rem;
+            margin: 0;
+            color: var(--color-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .portfolio-read-more {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 1.25rem;
+            padding: 0.7rem 1.1rem;
+            border: 1px solid var(--color-foreground);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--color-foreground);
+            font: inherit;
+            font-family: "Times New Roman", Times, serif;
+            text-decoration: none;
+            transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+        }
+
+        .portfolio-read-more:hover,
+        .portfolio-read-more:focus-visible {
+            background: var(--color-foreground);
+            color: var(--color-background);
+            transform: translateY(-2px);
+        }
+
+        .portfolio-read-more:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 0.2rem;
+        }
+
+        .projects,
+        .services {
+            padding: clamp(4rem, 8vw, 7rem) 2rem;
+            background: var(--color-background);
+            color: var(--color-foreground);
+        }
+
+        .projects-content,
+        .services-content {
+            width: 100%;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .projects h2,
+        .services h2 {
+            margin: 0;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            text-align: center;
+        }
+
+        .projects-grid,
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.5rem, 3vw, 3rem);
+            margin-top: 3rem;
+        }
+
+        .project-card,
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding-top: 1.25rem;
+        }
+
+        .project-card h3,
+        .service-card h3 {
+            margin: 0;
+            font-size: clamp(1.2rem, 2vw, 1.55rem);
+            letter-spacing: -0.03em;
+        }
+
+        .project-summary,
+        .service-card p {
+            margin: 0.9rem 0 0;
+            color: var(--color-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .project-card-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1.1rem;
+        }
+
+        .education {
+            padding: clamp(4rem, 8vw, 7rem) 2rem;
+            background: var(--color-background);
+            color: var(--color-foreground);
+        }
+
+        .education-content {
+            width: 100%;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .education h2 {
+            margin: 0;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            text-align: center;
+        }
+
+        .education-timeline {
+            position: relative;
+            display: grid;
+            max-width: 58rem;
+            gap: 1.75rem;
+            margin: 3.5rem auto 0;
+        }
+
+        .education-timeline::before {
+            position: absolute;
+            top: 2rem;
+            bottom: 2rem;
+            left: 10.25rem;
+            width: 2px;
+            background: var(--color-outline);
+            content: "";
+        }
+
+        .education-entry {
+            display: grid;
+            grid-template-areas: "years marker card";
+            grid-template-columns: 8.75rem 1rem minmax(0, 1fr);
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .education-years {
+            display: grid;
+            grid-area: years;
+            justify-items: end;
+            margin: 0;
+            color: var(--color-muted);
+            font-family: "Times New Roman", Times, serif;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            line-height: 0.95;
+        }
+
+        .education-marker {
+            z-index: 1;
+            grid-area: marker;
+            width: 0.85rem;
+            aspect-ratio: 1;
+            border: 2px solid var(--color-background);
+            border-radius: 50%;
+            background: var(--color-foreground);
+            box-shadow: 0 0 0 0.25rem var(--color-background);
+            justify-self: center;
+        }
+
+        .education-card {
+            display: flex;
+            grid-area: card;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.5rem;
+            border: 1px solid var(--color-outline);
+            border-radius: 1rem;
+            background: var(--color-education-card);
+        }
+
+        .education-logo {
+            display: grid;
+            width: 4.25rem;
+            height: 4.25rem;
+            flex: 0 0 4.25rem;
+            place-items: center;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            background: var(--color-surface);
+        }
+
+        .education-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .education-details {
+            min-width: 0;
+        }
+
+        .education-institution {
+            margin: 0 0 0.35rem;
+            color: var(--color-muted);
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .education-details h3 {
+            margin: 0;
+            font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+            letter-spacing: -0.03em;
+        }
+
+        .education-subject {
+            margin: 0.35rem 0 0;
+            color: var(--color-muted);
+            font-size: 1rem;
+        }
+
+        .education-period {
+            margin: 0.75rem 0 0;
+            color: var(--color-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact {
+            padding: clamp(4rem, 8vw, 7rem) 2rem;
+            background: var(--color-background);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
+            align-items: center;
+            gap: clamp(2rem, 6vw, 5rem);
+            width: 100%;
+            max-width: 76rem;
+            margin: 0 auto;
+            padding: clamp(2rem, 6vw, 4.5rem);
+            border-radius: 2rem;
+            background: var(--color-contact-surface);
+            color: var(--color-contact-foreground);
+        }
+
+        .contact-kicker {
+            margin: 0 0 1rem;
+            color: var(--color-contact-muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .contact h2 {
+            margin: 0;
+            font-family: "Times New Roman", Times, serif;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 400;
+            letter-spacing: -0.06em;
+            line-height: 0.86;
+        }
+
+        .contact-intro {
+            max-width: 28rem;
+            margin: 1.25rem 0 0;
+            color: var(--color-contact-muted);
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        .contact-actions {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-email {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 0.4rem 1rem;
+            padding: 1.2rem 1.3rem;
+            border-radius: 1rem;
+            background: var(--color-contact-action-background);
+            color: var(--color-contact-action-foreground);
+            font-family: "Times New Roman", Times, serif;
+            text-decoration: none;
+            transition: transform 160ms ease;
+        }
+
+        .contact-email-label {
+            grid-column: 2;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+
+        .contact-email-address {
+            grid-column: 2;
+            font-size: clamp(1rem, 2.1vw, 1.25rem);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-email-icon {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .contact-email:hover,
+        .contact-email:focus-visible {
+            transform: translateY(-2px);
+        }
+
+        .contact-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .contact-links a {
+            display: inline-flex;
+            min-height: 2.75rem;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.65rem 1rem;
+            border: 1px solid var(--color-contact-outline);
+            border-radius: 999px;
+            color: var(--color-contact-foreground);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .contact-links a:hover,
+        .contact-links a:focus-visible {
+            background: var(--color-contact-action-background);
+            color: var(--color-contact-action-foreground);
+        }
+
+        @media (max-width: 52rem) {
+            .organization-logos li {
+                flex-basis: calc((100% - 2rem) / 3);
+            }
+
+            .personal-qualities-content {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.5rem;
+            }
+
+            .about .personal-qualities-copy {
+                margin: 0 auto;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 42rem) and (max-width: 52rem) {
+            .site-header {
+                top: 0.5rem;
+                width: calc(100% - 1rem);
+            }
+
+            .site-nav {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 0.35rem 0.5rem;
+                padding: 0.4rem 0.65rem;
+            }
+
+            .site-brand {
+                margin-left: 0;
+                font-size: 0.78rem;
+            }
+
+            .site-nav-actions {
+                grid-column: 2;
+                gap: 0.3rem;
+                margin-left: 0;
+            }
+
+            .theme-toggle {
+                min-height: 2.2rem;
+                gap: 0.35rem;
+                padding: 0.3rem 0.5rem;
+                font-size: 0.68rem;
+            }
+
+            .theme-toggle-track {
+                width: 1.8rem;
+                height: 1rem;
+            }
+
+            .theme-toggle-thumb {
+                width: 0.7rem;
+                height: 0.7rem;
+            }
+
+            .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+                transform: translateX(0.8rem);
+            }
+
+            .mobile-nav-toggle {
+                display: inline-flex;
+                min-width: 2.2rem;
+                min-height: 2.2rem;
+                padding: 0.35rem;
+            }
+
+            .site-nav-links {
+                display: none;
+                grid-column: 1 / -1;
+                width: 100%;
+                padding-top: 0.35rem;
+                border-top: 1px solid var(--color-nav-border);
+            }
+
+            .site-nav[data-menu-open="true"] {
+                border-radius: 1.25rem;
+            }
+
+            .site-nav[data-menu-open="true"] .site-nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.3rem;
+            }
+
+            .site-nav-links a {
+                min-height: 2.5rem;
+                justify-content: flex-start;
+                padding: 0.6rem 0.7rem;
+                font-size: 0.72rem;
+            }
+
+            .site-nav-links .site-nav-contact {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 42rem) {
+            .site-header {
+                top: 0.5rem;
+                width: calc(100% - 1rem);
+            }
+
+            .hero-board-line {
+                bottom: -1rem;
+                gap: 0.15rem;
+                padding: 0 0.75rem;
+            }
+
+            .hero-board-line img {
+                width: calc((100vw - 1rem) / 7 + 0.35rem);
+            }
+
+            .scroll-cue {
+                bottom: 0.75rem;
+            }
+
+            .site-nav {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 0.35rem 0.5rem;
+                padding: 0.4rem 0.65rem;
+            }
+
+            .site-brand {
+                margin-left: 0;
+                font-size: 0.78rem;
+            }
+
+            .site-nav-actions {
+                grid-column: 2;
+                gap: 0.3rem;
+                margin-left: 0;
+            }
+
+            .theme-toggle {
+                min-height: 2.2rem;
+                gap: 0.35rem;
+                padding: 0.3rem 0.5rem;
+                font-size: 0.68rem;
+            }
+
+            .theme-toggle-track {
+                width: 1.8rem;
+                height: 1rem;
+            }
+
+            .theme-toggle-thumb {
+                width: 0.7rem;
+                height: 0.7rem;
+            }
+
+            .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+                transform: translateX(0.8rem);
+            }
+
+            .mobile-nav-toggle {
+                display: inline-flex;
+                min-width: 2.2rem;
+                min-height: 2.2rem;
+                padding: 0.35rem;
+            }
+
+            .site-nav-links {
+                display: none;
+                grid-column: 1 / -1;
+                width: 100%;
+                padding-top: 0.35rem;
+                border-top: 1px solid var(--color-nav-border);
+            }
+
+            .site-nav[data-menu-open="true"] {
+                border-radius: 1.25rem;
+            }
+
+            .site-nav[data-menu-open="true"] .site-nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.3rem;
+            }
+
+            .site-nav-links a {
+                min-height: 2.5rem;
+                justify-content: flex-start;
+                padding: 0.6rem 0.7rem;
+                font-size: 0.72rem;
+            }
+
+            .site-nav-links .site-nav-contact {
+                margin-left: 0;
+            }
+
+            .portfolio,
+            .education,
+            .projects,
+            .services {
+                padding: 4rem 1.25rem;
+            }
+
+            .projects-grid,
+            .services-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+
+            .contact {
+                padding: 4rem 1.25rem;
+            }
+
+            .contact-content {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2rem;
+                padding: 2rem 1.5rem;
+                border-radius: 1.5rem;
+            }
+
+            .contact h2 {
+                font-size: clamp(3.5rem, 16vw, 5.25rem);
+            }
+
+            .portfolio-list {
+                gap: 3.5rem;
+                margin-top: 2rem;
+            }
+
+            .portfolio-item,
+            .portfolio-item:nth-child(even) {
+                grid-template-areas:
+                    "photo"
+                    "details";
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.5rem;
+            }
+
+            .portfolio-polaroid {
+                max-width: 20rem;
+            }
+
+            .education-timeline {
+                gap: 1.5rem;
+                margin-top: 2.5rem;
+            }
+
+            .education-timeline::before {
+                top: 0.5rem;
+                bottom: 0.5rem;
+                left: 0.5rem;
+            }
+
+            .education-entry {
+                grid-template-areas:
+                    "marker years"
+                    "marker card";
+                grid-template-columns: 1rem minmax(0, 1fr);
+                align-items: start;
+                gap: 0.5rem 1rem;
+            }
+
+            .education-years {
+                justify-items: start;
+                font-size: 1.5rem;
+            }
+
+            .education-marker {
+                margin-top: 0.4rem;
+            }
+
+            .education-card {
+                align-items: flex-start;
+                gap: 0.85rem;
+                padding: 1.1rem;
+            }
+
+            .education-logo {
+                width: 3rem;
+                height: 3rem;
+                flex-basis: 3rem;
+                padding: 0.4rem;
+            }
+        }
+
+        @media (max-width: 32rem) {
+            .site-nav {
+                gap: 0.3rem 0.4rem;
+                padding: 0.35rem 0.5rem;
+            }
+
+            .site-brand {
+                font-size: 0.78rem;
+            }
+
+            .site-nav-links a {
+                padding: 0.55rem 0.6rem;
+                font-size: 0.68rem;
+            }
+
+            .theme-toggle {
+                gap: 0.25rem;
+                padding: 0.25rem 0.4rem;
+            }
+
+            .organization-logos {
+                gap: 0.75rem;
+            }
+
+            .organization-logos li {
+                flex-basis: calc((100% - 0.75rem) / 2);
+            }
+        }
+
+        @media (max-width: 24rem) {
+            .site-nav {
+                padding: 0.35rem 0.45rem;
+            }
+
+            .site-brand {
+                font-size: 0.62rem;
+            }
+
+            .theme-toggle {
+                gap: 0.2rem;
+                padding: 0.2rem 0.3rem;
+                font-size: 0.62rem;
+            }
+
+            .theme-toggle-track {
+                width: 1.6rem;
+            }
+
+            .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+                transform: translateX(0.6rem);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .scroll-cue-mark {
+                animation: none;
+            }
+
+            .site-nav-links a,
+            .theme-toggle,
+            .theme-toggle-thumb,
+            .mobile-nav-toggle,
+            .contact-email,
+            .contact-links a,
+            .personal-quality-tags li {
+                transition: none;
+            }
+        }
+
+        @media (min-width: 160rem) {
+            html {
+                font-size: 18px;
+            }
+
+            .site-header {
+                width: min(96rem, calc(100% - 6rem));
+            }
+
+            .site-nav {
+                gap: 1.5rem;
+                padding: 0.75rem 1.5rem;
+            }
+
+            .site-brand {
+                margin-left: 0.75rem;
+                font-size: 1.1rem;
+            }
+
+            .site-nav-links a {
+                min-height: 3rem;
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .theme-toggle {
+                min-height: 3rem;
+                padding: 0.6rem 1rem;
+                font-size: 0.82rem;
+            }
+
+            .hero h1 {
+                font-size: clamp(5rem, 8vw, 9rem);
+            }
+
+            .hero-location {
+                font-size: 1rem;
+            }
+
+            .about {
+                padding: clamp(5rem, 8vw, 8rem) 3rem;
+            }
+
+            .about-content {
+                max-width: 76rem;
+            }
+
+            .about h2,
+            .portfolio h2,
+            .education h2,
+            .projects h2,
+            .services h2 {
+                font-size: clamp(2.5rem, 5vw, 5rem);
+            }
+
+            .about p {
+                max-width: 62rem;
+                font-size: clamp(1.2rem, 1.1vw, 1.5rem);
+            }
+
+            .organization-logos {
+                gap: 1.5rem;
+            }
+
+            .organization-logos li {
+                min-height: 7.5rem;
+            }
+
+            .organization-logos img {
+                height: 5.5rem;
+                max-width: 12rem;
+            }
+
+            .portfolio,
+            .education,
+            .projects,
+            .services {
+                padding: clamp(5rem, 8vw, 8rem) 3rem;
+            }
+
+            .portfolio-content,
+            .education-content,
+            .projects-content,
+            .services-content {
+                max-width: 96rem;
+            }
+
+            .portfolio-list {
+                gap: 5rem;
+            }
+
+            .portfolio-item {
+                gap: clamp(3rem, 6vw, 7rem);
+            }
+
+            .portfolio-polaroid {
+                max-width: 32rem;
+            }
+
+            .portfolio-company,
+            .portfolio-period,
+            .education-subject,
+            .education-period {
+                font-size: 1.1rem;
+            }
+
+            .portfolio-details h3 {
+                font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+            }
+
+            .portfolio-description {
+                max-width: 44rem;
+                font-size: 1.15rem;
+            }
+
+            .education-timeline {
+                max-width: 82rem;
+                gap: 2rem;
+            }
+
+            .education-years {
+                font-size: clamp(2rem, 3vw, 2.75rem);
+            }
+
+            .education-card {
+                gap: 1.5rem;
+                padding: 2rem;
+            }
+
+            .education-logo {
+                width: 5rem;
+                height: 5rem;
+                flex-basis: 5rem;
+            }
+
+            .education-details h3 {
+                font-size: clamp(1.5rem, 2.4vw, 2rem);
+            }
+
+            .contact {
+                padding: clamp(5rem, 8vw, 8rem) 3rem;
+            }
+
+            .contact-content {
+                max-width: 104rem;
+                gap: clamp(3rem, 6vw, 7rem);
+                padding: clamp(3rem, 5vw, 6rem);
+            }
+
+            .contact h2 {
+                font-size: clamp(4rem, 7vw, 8rem);
+            }
+
+            .contact-intro {
+                max-width: 34rem;
+                font-size: 1.35rem;
+            }
+
+            .contact-email {
+                padding: 1.5rem;
+            }
+
+            .contact-email-label {
+                font-size: 0.85rem;
+            }
+
+            .contact-email-address {
+                font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+            }
+
+            .contact-links a {
+                min-height: 3rem;
+                padding: 0.75rem 1.25rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 200rem) {
+            html {
+                font-size: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="accessibility.css">
 </head>
 <body>
-
-    <div id="navigation-bar" class="overflow-x uppercase">
-        <button class="close-button">&times;</button>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#technology">Technology</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="close-button">&times;</button>
-    </div>    
-
-
-    <div id="main" class="bg-black flex fullscreen center-text">
-        <div>
-            <h1>Haikal Shah</h1>
-        </div>
-    </div>
-
-    <div id="about" class="bg-black center-text">
-        <div class="container">
-            <h2 class="uppercase" data-aos="fade-up">About</h2>
-            <p data-aos="fade-up">
-                A 20 years old aspiring software developer from Malaysia, currently specialized in web development.
-                Graduated with a diploma in information technology from Multimedia University. 
-                Passionate about programming, coffee, virtual idol, ACG culture, music, literature and self-improvement.
-                Constantly seeking opportunities to enhance my skills and knowledge. Over the years, I have had the privilege to work and volunteer
-                in diverse activities involving programming, communication, motivation, and conservationist.
-            </p>
-        </div>
-        <div class="swiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide" style="background-image: url(/image/tedx.jpg); background-position: left center;"></div>
-                <div class="swiper-slide" style="background-image: url(/image/programming.jpg); background-position: center bottom;"></div>
-                <div class="swiper-slide" style="background-image: url(/image/bookstore.jpg); background-position: center center;"></div>
-                <div class="swiper-slide" style="background-image: url(/image/music.jpg); background-position: center center;"></div>
-                <div class="swiper-slide" style="background-image: url(/image/coffee.jpg); background-position:center bottom;"></div>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-brand" href="#home" aria-label="HaikalShah.com home">
+                <span class="site-brand-name">HAIKALSHAH.COM</span>
+            </a>
+            <div class="site-nav-actions">
+                <button class="theme-toggle" type="button" role="switch" aria-label="Light mode" aria-checked="false" data-theme-toggle>
+                    <span class="theme-toggle-label">Dark</span>
+                    <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
+                </button>
+                <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav-links" data-mobile-nav-toggle>
+                    <span class="mobile-nav-icon" aria-hidden="true">☰</span>
+                </button>
             </div>
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-        </div>
-    </div>
-
-    <div class="gradient-spacer" style="background-image:linear-gradient(grey,white);"></div>
-
-    <div id="technology" class="bg-white">
-        <div class="container">
-            <h2 class=" uppercase" style="text-align: right;" data-aos="fade-left">Technology</h2>
-            <div class="tech-grid" data-aos="fade-up">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"/> 
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg"/>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" />
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" />
+            <div class="site-nav-links" id="site-nav-links">
+                <a href="#about">About</a>
+                <a href="#education" aria-label="Education"><span class="nav-full">Education</span><span class="nav-compact" aria-hidden="true">Edu</span></a>
+                <a href="#portfolio" aria-label="Portfolio"><span class="nav-full">Portfolio</span><span class="nav-compact" aria-hidden="true">Work</span></a>
+                <a href="#projects">Projects</a>
+                <a href="#services">Services</a>
+                <a class="site-nav-contact" href="#contact">Contact</a>
             </div>
-        </div>
-    </div>
-
-    <div id="portfolio" class="bg-white">
-        <div class="container">
-            <h2 class="uppercase" data-aos="fade-right">Portfolio</h2>
-
-            <div class="row round-border" data-aos="fade-left">
-                <div class="order-lg-2 order-md-1 col-lg-4 col-md-12">
-                    <div class="box box-img"><a  target="_blank"><img src="/image/Ningikuga.png" class="img-fluid"></a></div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-board-line" aria-hidden="true">
+                <img src="assets/image/microcontrollers/ArduinoUnoR3.png" alt="">
+                <img src="assets/image/microcontrollers/ESP-12F.png" alt="">
+                <img src="assets/image/microcontrollers/ESP32.png" alt="">
+                <img src="assets/image/microcontrollers/MakerUno.png" alt="">
+                <img src="assets/image/microcontrollers/MircoBit.png" alt="">
+                <img src="assets/image/microcontrollers/RasPi4.png" alt="">
+                <img src="assets/image/microcontrollers/RekaBit.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/ArduinoUnoR3.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/ESP-12F.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/ESP32.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/MakerUno.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/MircoBit.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/RasPi4.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/RekaBit.png" alt="">
+            </div>
+            <div class="hero-copy">
+                <h1>HAIKAL SHAH</h1>
+                <p class="hero-location">Kuala Lumpur, Malaysia</p>
+            </div>
+            <a class="scroll-cue" href="#about" aria-label="Scroll to About Me">
+                <svg class="scroll-cue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="5.5" y="2.5" width="13" height="19" rx="6.5"></rect>
+                    <path d="M12 6v4"></path>
+                </svg>
+                <span class="scroll-cue-label">scroll</span>
+            </a>
+        </section>
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="about-content">
+                <h2 id="about-title">ABOUT ME</h2>
+                <p>
+                    Currently, I'm a Computer Science undergraduate at UTeM and a Student
+                    Research Assistant. I completed a Diploma in Information Technology at MMU.
+                    During my diploma, I served as a peer counsellor and Student College Committee
+                    member, volunteered with TEDxMMU, and interned as a Web Developer at Billplz.
+                    At UTeM, I’ve led the GDSC event team and served as Media Exco for the Software
+                    Engineering Club. I’m passionate about web development and enjoy learning
+                    through research, collaboration, and hands-on projects.
+                </p>
+                <h3 class="about-subheading" id="organizations-title">Organizations I've worked with</h3>
+                <ul class="organization-logos" aria-labelledby="organizations-title">
+                    <li><img src="assets/logos/MMUBlack.png" alt="Multimedia University"></li>
+                    <li><img src="assets/logos/TEDxMMUBlackTrimmed.png" alt="TEDxMMU"></li>
+                    <li><img src="assets/logos/BillplzBlackTrimmed.png" alt="Billplz"></li>
+                    <li><img src="assets/logos/UTeMBlueTrimmed.png" alt="Universiti Teknikal Malaysia Melaka"></li>
+                    <li><img src="assets/logos/FTMKBlackTrimmed.png" alt="Faculty of Information and Communication Technology, UTeM"></li>
+                    <li><img src="assets/logos/DSCBlackTransparentTrimmed.png" alt="Developer Student Clubs UTeM"></li>
+                    <li><img src="assets/logos/FTMKSWEBlackTrimmed.png" alt="Software Engineering, FTMK UTeM"></li>
+                </ul>
+                <section class="personal-qualities" aria-labelledby="personal-qualities-title">
+                    <h3 id="personal-qualities-title">Personal qualities</h3>
+                    <div class="personal-qualities-content">
+                        <figure class="personal-qualities-polaroid">
+                            <img src="assets/image/HaikalShahComputer.jpg" alt="Haikal at his computer with a shark blanket">
+                            <figcaption>A little fun, even at the desk.</figcaption>
+                        </figure>
+                        <div class="personal-qualities-details">
+                            <p class="personal-qualities-copy">
+                                I bring a little fun and personality into what I do while staying dependable and
+                                professional. Outside school and work, I enjoy building everything from small
+                                experiments to useful tools—and helping people and small businesses with technology,
+                                digital solutions, and computer hardware.
+                            </p>
+                            <ul class="personal-quality-tags" aria-label="Personal qualities">
+                                <li>Creative</li>
+                                <li>Dependable</li>
+                                <li>Adaptable</li>
+                                <li>Resourceful</li>
+                                <li>Approachable</li>
+                                <li>Curious</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <section class="education" id="education" aria-labelledby="education-title">
+            <div class="education-content">
+                <h2 id="education-title">EDUCATION</h2>
+                <div class="education-timeline">
+                    <article class="education-entry">
+                        <p class="education-years">
+                            <time datetime="2024">2024</time>
+                            <time datetime="2027">—2027</time>
+                        </p>
+                        <span class="education-marker" aria-hidden="true"></span>
+                        <div class="education-card">
+                            <div class="education-logo" aria-hidden="true">
+                                <img src="assets/logos/UTeMBlueTrimmed.png" alt="">
+                            </div>
+                            <div class="education-details">
+                                <p class="education-institution">Universiti Teknikal Malaysia Melaka</p>
+                                <h3>Bachelor’s Degree with Honours</h3>
+                                <p class="education-subject">Computer Science</p>
+                                <p class="education-period"><time datetime="2024-10">Oct 2024</time> – <time datetime="2027-10">Oct 2027</time> · Expected</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="education-entry">
+                        <p class="education-years">
+                            <time datetime="2021">2021</time>
+                            <time datetime="2023">—2023</time>
+                        </p>
+                        <span class="education-marker" aria-hidden="true"></span>
+                        <div class="education-card">
+                            <div class="education-logo" aria-hidden="true">
+                                <img src="assets/logos/MMUBlack.png" alt="">
+                            </div>
+                            <div class="education-details">
+                                <p class="education-institution">Multimedia University</p>
+                                <h3>Diploma</h3>
+                                <p class="education-subject">Information Technology</p>
+                                <p class="education-period"><time datetime="2021-10">Oct 2021</time> – <time datetime="2023-10">Oct 2023</time></p>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <div class="order-lg-1 order-md-2 col-lg-8 col-md-12">
-                    <div class="box box-desc">
-                        <p><a target="_blank">Ningikuga</a></p>
-                        <p>Something that me and Ellie is working on.</p>
-                        <p>Coming soon.</p>
+            </div>
+        </section>
+        <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+            <div class="portfolio-content">
+                <h2 id="portfolio-title">PORTFOLIO</h2>
+                <div class="portfolio-list">
+                    <article class="portfolio-item">
+                        <figure class="portfolio-polaroid" aria-hidden="true">
+                            <img src="assets/logos/UTeMBlueTrimmed.png" alt="">
+                            <figcaption>
+                                <time datetime="2025">2025</time> · <time datetime="2026">2026–Present</time>
+                            </figcaption>
+                        </figure>
+                        <div class="portfolio-details">
+                            <p class="portfolio-company">Universiti Teknikal Malaysia Melaka</p>
+                            <h3>Student Research Assistant</h3>
+                            <p class="portfolio-period">
+                                <time datetime="2025-06">Jun 2025</time> – <time datetime="2025-10">Oct 2025</time> · Contract<br>
+                                <time datetime="2026-04">Apr 2026</time> – Present · Contract
+                            </p>
+                            <p class="portfolio-description">Held two separate contract appointments as a Student Research Assistant at UTeM.</p>
+                            <a class="portfolio-read-more" href="research-assistant.html" aria-label="Read more about the Student Research Assistant role at UTeM">Read more</a>
+                        </div>
+                    </article>
+                    <article class="portfolio-item">
+                        <figure class="portfolio-polaroid" aria-hidden="true">
+                            <img src="assets/logos/DSCBlackTransparentTrimmed.png" alt="">
+                            <figcaption><time datetime="2025">2025</time>–<time datetime="2026">2026</time></figcaption>
+                        </figure>
+                        <div class="portfolio-details">
+                            <p class="portfolio-company">Developer Student Clubs · UTeM</p>
+                            <h3>Event Team Lead</h3>
+                            <p class="portfolio-period"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-07">Jul 2026</time></p>
+                            <p class="portfolio-description">Led the event team for the UTeM student developer community.</p>
+                            <a class="portfolio-read-more" href="developer-student-club.html" aria-label="Read more about the Developer Student Clubs UTeM Event Team Lead role">Read more</a>
+                        </div>
+                    </article>
+                    <article class="portfolio-item">
+                        <figure class="portfolio-polaroid" aria-hidden="true">
+                            <img src="assets/logos/FTMKSWEBlackTrimmed.png" alt="">
+                            <figcaption><time datetime="2025">2025</time>–<time datetime="2026">2026</time></figcaption>
+                        </figure>
+                        <div class="portfolio-details">
+                            <p class="portfolio-company">Software Engineering Club, UTeM</p>
+                            <h3>Media Exco</h3>
+                            <p class="portfolio-period"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-07">Jul 2026</time></p>
+                            <p class="portfolio-description">Served on the Software Engineering Club’s media executive committee.</p>
+                            <a class="portfolio-read-more" href="software-engineering-club.html" aria-label="Read more about the Software Engineering Club Media Exco role">Read more</a>
+                        </div>
+                    </article>
+                    <article class="portfolio-item">
+                        <figure class="portfolio-polaroid" aria-hidden="true">
+                            <img src="assets/logos/BillplzBlackTrimmed.png" alt="">
+                            <figcaption><time datetime="2023">2023</time></figcaption>
+                        </figure>
+                        <div class="portfolio-details">
+                            <p class="portfolio-company">Billplz</p>
+                            <h3>Web Developer</h3>
+                            <p class="portfolio-period"><time datetime="2023-08">Aug 2023</time> – <time datetime="2023-10">Oct 2023</time> · Internship</p>
+                            <p class="portfolio-description">Completed a three-month Web Developer internship at Billplz in Shah Alam.</p>
+                            <a class="portfolio-read-more" href="billplz-internship.html" aria-label="Read more about the Billplz Web Developer internship">Read more</a>
+                        </div>
+                    </article>
+                    <article class="portfolio-item">
+                        <figure class="portfolio-polaroid" aria-hidden="true">
+                            <img src="assets/logos/TEDxMMUBlackTrimmed.png" alt="">
+                            <figcaption><time datetime="2023">2023</time></figcaption>
+                        </figure>
+                        <div class="portfolio-details">
+                            <p class="portfolio-company">TEDxMMU</p>
+                            <h3>Volunteer</h3>
+                            <p class="portfolio-period"><time datetime="2023-04">Apr 2023</time> – <time datetime="2023-05">May 2023</time></p>
+                            <p class="portfolio-description">Volunteered with TEDxMMU in Cyberjaya.</p>
+                            <a class="portfolio-read-more" href="tedxmmu-volunteer.html" aria-label="Read more about volunteering with TEDxMMU">Read more</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+            <div class="projects-content">
+                <h2 id="projects-title">PROJECTS</h2>
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <h3>Eepy</h3>
+                        <p class="project-summary">A playful sleep journal I made to check in on friends and help them track their sleep routines.</p>
+                        <div class="project-card-links">
+                            <a class="portfolio-read-more" href="eepy.html" aria-label="Read more about Eepy, the sleep tracker and journal">Read more</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <h3>Minecraft Server</h3>
+                        <p class="project-summary">I run a private Minecraft server and advise others on hosting their own.</p>
+                        <div class="project-card-links">
+                            <a class="portfolio-read-more" href="minecraft-server.html" aria-label="Read more about my Minecraft server project">Read more</a>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <h3>Kiyohi.me</h3>
+                        <p class="project-summary">Currently building Kiyohi.me with friends as an ACG community website.</p>
+                        <div class="project-card-links">
+                            <a class="portfolio-read-more" href="kiyohi.html" aria-label="Read more about Kiyohi.me">Read more</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="services" id="services" aria-labelledby="services-title">
+            <div class="services-content">
+                <h2 id="services-title">SERVICES</h2>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <h3>Consultancy</h3>
+                        <p>I provide guidance for small businesses working through digital and technology needs.</p>
+                        <div class="project-card-links">
+                            <a class="portfolio-read-more" href="consultancy.html" aria-label="Read more about my consultancy work">Read more</a>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <h3>PC Repair &amp; Hardware</h3>
+                        <p>I provide PC troubleshooting, repairs, and practical hardware recommendations.</p>
+                        <div class="project-card-links">
+                            <a class="portfolio-read-more" href="pc-repair.html" aria-label="Read more about PC repair and hardware services">Read more</a>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <h3>Programming &amp; Development</h3>
+                        <p>I provide websites, software, and IoT solutions shaped around the problem at hand.</p>
+                        <div class="project-card-links">
+                            <a class="portfolio-read-more" href="programming-development.html" aria-label="Read more about programming and development services">Read more</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="contact-content">
+                <div class="contact-copy">
+                    <p class="contact-kicker">Contact</p>
+                    <h2 id="contact-title">Let’s<br>talk.</h2>
+                    <p class="contact-intro">For collaborations, questions, or just a hello.</p>
+                </div>
+                <div class="contact-actions">
+                    <a class="contact-email" href="mailto:email@haikalshah.com">
+                        <span class="contact-email-label">Email me</span>
+                        <span class="contact-email-address">email@haikalshah.com</span>
+                        <svg class="contact-email-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"></path>
+                        </svg>
+                    </a>
+                    <div class="contact-links" role="group" aria-label="Social profiles">
+                        <a href="https://www.linkedin.com/in/haikal-shah/" target="_blank" rel="noopener noreferrer">
+                            <svg class="contact-link-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/haikal-shah" target="_blank" rel="noopener noreferrer">
+                            <svg class="contact-link-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"></path>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://scholar.google.com/citations?user=5incEw4AAAAJ" target="_blank" rel="noopener noreferrer">
+                            <svg class="contact-link-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917zM8 8.46 1.758 5.965 8 3.052l6.242 2.913z"></path>
+                                <path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466zm-.068 1.873.22-.748 3.496 1.311a.5.5 0 0 0 .352 0l3.496-1.311.22.748L8 12.46z"></path>
+                            </svg>
+                            <span>Google Scholar</span>
+                        </a>
+                        <a href="https://open.spotify.com/user/kal.shit" target="_blank" rel="noopener noreferrer">
+                            <svg class="contact-link-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.669 11.538a.5.5 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686m.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858m.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288"></path>
+                            </svg>
+                            <span>Spotify</span>
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="spacer"></div>
+        </section>
+    </main>
+    <script>
+        const themeToggle = document.querySelector("[data-theme-toggle]");
+        const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
 
-            <div class="row round-border" data-aos="fade-right">
-                <div class="col-lg-4 col-md-12">
-                    <div class="box box-img"><a href="https://www.billplz.com/" target="_blank"><img src="/image/Billplz.png" class="img-fluid"></a></div>
+        const initialThemeIsLight = document.documentElement.dataset.theme === "light";
+        themeToggle.setAttribute("aria-checked", String(initialThemeIsLight));
+        themeToggleLabel.textContent = initialThemeIsLight ? "Light" : "Dark";
+        themeToggle.addEventListener("click", () => {
+            const isLight = document.documentElement.dataset.theme !== "light";
+            const theme = isLight ? "light" : "dark";
+            document.documentElement.dataset.theme = theme;
+            themeToggle.setAttribute("aria-checked", String(isLight));
+            themeToggleLabel.textContent = isLight ? "Light" : "Dark";
+            themeColor.content = isLight ? "#f3f1ed" : "#111111";
+
+            try {
+                localStorage.setItem("portfolio-theme", theme);
+            } catch (error) {
+                console.warn("Could not save the theme preference.", error);
+            }
+        });
+
+        const mobileNavToggle = document.querySelector("[data-mobile-nav-toggle]");
+        const siteNav = mobileNavToggle.closest(".site-nav");
+        const siteNavLinks = document.querySelector("#site-nav-links");
+        const mobileNavIcon = mobileNavToggle.querySelector(".mobile-nav-icon");
+
+        const setMobileMenuOpen = (isOpen) => {
+            if (isOpen) {
+                siteNav.dataset.menuOpen = "true";
+            } else {
+                delete siteNav.dataset.menuOpen;
+            }
+
+            mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+            mobileNavToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+            mobileNavIcon.textContent = isOpen ? "×" : "☰";
+        };
+
+        mobileNavToggle.addEventListener("click", () => {
+            setMobileMenuOpen(siteNav.dataset.menuOpen !== "true");
+        });
+
+        siteNavLinks.addEventListener("click", (event) => {
+            if (siteNav.dataset.menuOpen !== "true" || !(event.target instanceof Element) || !event.target.closest("a")) {
+                return;
+            }
+
+            setMobileMenuOpen(false);
+            mobileNavToggle.focus();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && siteNav.dataset.menuOpen === "true") {
+                setMobileMenuOpen(false);
+                mobileNavToggle.focus();
+            }
+        });
+
+        (() => {
+            let navigationFrame = 0;
+
+            const cancelNavigation = () => {
+                if (navigationFrame) {
+                    cancelAnimationFrame(navigationFrame);
+                    navigationFrame = 0;
+                }
+            };
+
+            document.addEventListener("click", (event) => {
+                if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                    return;
+                }
+
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href^="#"]');
+                if (!link) {
+                    return;
+                }
+
+                const target = document.getElementById(link.hash.slice(1));
+                if (!target) {
+                    return;
+                }
+
+                const anchorTarget = target.querySelector(".contact-copy, h2") || target;
+                event.preventDefault();
+                cancelNavigation();
+
+                if (window.location.hash !== link.hash) {
+                    try {
+                        window.history.pushState(null, "", link.hash);
+                    } catch (error) {
+                        console.warn("Could not update the navigation URL.", error);
+                    }
+                }
+
+                const rootStyles = getComputedStyle(document.documentElement);
+                const targetStyles = getComputedStyle(anchorTarget);
+                const topOffset = parseFloat(rootStyles.scrollPaddingTop) + parseFloat(targetStyles.scrollMarginTop);
+                const startY = window.scrollY;
+                const targetY = Math.max(0, anchorTarget.getBoundingClientRect().top + startY - topOffset);
+                const distance = targetY - startY;
+
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(distance) < 1) {
+                    window.scrollTo(0, targetY);
+                    return;
+                }
+
+                const duration = Math.min(420, Math.max(220, Math.abs(distance) * 0.1));
+                const startTime = performance.now();
+
+                const animateNavigation = (currentTime) => {
+                    const progress = Math.min((currentTime - startTime) / duration, 1);
+                    const easedProgress = 1 - Math.pow(1 - progress, 3);
+                    window.scrollTo(0, startY + distance * easedProgress);
+
+                    if (progress < 1) {
+                        navigationFrame = requestAnimationFrame(animateNavigation);
+                    } else {
+                        navigationFrame = 0;
+                    }
+                };
+
+                navigationFrame = requestAnimationFrame(animateNavigation);
+            });
+
+            window.addEventListener("wheel", cancelNavigation, { passive: true });
+            window.addEventListener("touchstart", cancelNavigation, { passive: true });
+            window.addEventListener("keydown", (event) => {
+                if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+                    cancelNavigation();
+                }
+            });
+        })();
+    </script>
+    <div class="accessibility-widget" data-accessibility-widget>
+        <button class="accessibility-trigger" type="button" aria-label="Open accessibility settings" aria-expanded="false" aria-controls="accessibility-panel" data-accessibility-trigger>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </button>
+        <section class="accessibility-panel" id="accessibility-panel" role="region" aria-labelledby="accessibility-panel-title" hidden>
+            <header class="accessibility-panel-header">
+                <h2 id="accessibility-panel-title">Accessibility</h2>
+                <button type="button" aria-label="Close accessibility settings" data-accessibility-close>Close</button>
+            </header>
+            <div class="accessibility-text-size">
+                <span>Text size</span>
+                <div class="accessibility-text-size-controls">
+                    <button type="button" aria-label="Decrease text size" data-accessibility-text-decrease>A−</button>
+                    <output aria-live="polite" data-accessibility-text-scale>100%</output>
+                    <button type="button" aria-label="Increase text size" data-accessibility-text-increase>A+</button>
                 </div>
-                <div class="col-lg-8 col-md-12">
-                    <div class="box box-desc">
-                        <p><a href="https://www.billplz.com/" target="_blank">Billplz</a></p>
-                        <p>Billplz is a payment platform that allows organizations to accept and pay payments via FPX online banking, cards and e-wallets, email and SMS, and more. They generated 5 billion ringgit in annual GMV.</p>
-                        <p>I had the opportunity to work with them and created 1 Sen Billplz.</p>
-                        <p><a href="https://1sen.billplz.com/" target="_blank">1sen.billplz.com</a></p>
-                    </div>
-                </div>
             </div>
-            <div class="spacer"></div>
-
-            <div class="row round-border" data-aos="fade-left">
-                <div class="order-lg-2 order-md-1 col-lg-4 col-md-12">
-                    <div class="box box-img"><a target="_blank"><img src="/image/HaikalShah.png" class="img-fluid"></a></div>
-                </div>
-                <div class="order-lg-1 order-md-2 col-lg-8 col-md-12">
-                    <div class="box box-desc">
-                        <p><a target="_blank">Freelance</a></p>
-                        <p>In my free time, I engage in meaningful and productive activities to enhance my skills, channeling my enthusiasm into tech-centric projects.</p>
-                        <p>This pursuit brings me gratification, so I am always open to new opportunities aligned with my expertise and interests, I eagerly embrace challenges that contribute to both personal and professional growth.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="spacer"></div>
-
-            <div data-aos="fade-up">
-                <img src="/image/haikalbillplz.jfif" class="img-fluid" style="width: 100%;">
-                <p class="text-center">A post made by the CEO of Billplz.<br><a href="https://www.linkedin.com/posts/nazroof_its-tough-to-be-a-ceo-activity-7126050558351687681--ivw?utm_source=li_share&utm_content=feedcontent&utm_medium=g_dt_web&utm_campaign=copy" target="_blank">source</a></p>
-            </div>
-            <div data-aos="fade-up">
-                <img src="/image/tedx.jpg" class="img-fluid" style="width: 100%;">
-                <p class="text-center">Me on the middle with the board during TEXxMMU 2023.<br></p>
-            </div>
-            <div data-aos="fade-up">
-                <img src="/image/utem.png" class="img-fluid" style="width: 100%;">
-                <p class="text-center">My journey in UTeM.<br></p>
-            </div>
-            <div class="spacer"></div>
-            <p class="text-center" data-aos="fade-up">Many more to come?</p>
-        </div>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="highContrast">High contrast</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="underlineLinks">Underline links</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="reduceMotion">Reduce motion</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="highlightText">Highlight all text</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="readerView">Reader view</label>
+            <button class="accessibility-reset" type="button" data-accessibility-reset>Reset accessibility settings</button>
+        </section>
     </div>
-
-    <div class="gradient-spacer" style="background-image:linear-gradient(white,grey);"></div>
-
-    <div class="hwrap" style="height: 5vh;">
-        <div class="hmove-right">
-            <div class="hitem">☆THANKS FOR CHECKING IN☆</div>
-        </div>
-    </div>
-
-    <div id="contact" class="bg-black flex" style="height: 90vh;">
-        <div class="container center-text">
-            <h2 class="uppercase" data-aos="fade-up">Contact</h2>
-            <h1 data-aos="fade-up">Lets</h1>
-            <h1 data-aos="fade-up">
-                <a class="typewrite" data-period="200" data-type='[ "ᗜ˰ᗜ", "WORK", "CONNECT", "DEVELOP", "BEFRIEND", "CODE", "TALK", "CHAT", ":3" ]'>
-                    <span class="wrap"></span>
-                </a>
-            </h1>
-            <h1 data-aos="fade-up">with me</h1>
-            <p data-aos="fade-up"data-aos="fade-up">haikalshah.email@gmail.com</p>
-            <p data-aos="fade-up"><a href="https://www.linkedin.com/in/haikal-shah/" target="_blank"><i class="devicon-linkedin-plain"></i>Linkedin</a></p>
-            <p data-aos="fade-up"><a href="https://github.com/haikal-shah" target="_blank"><i class="devicon-github-original"></i>Github</a></p>
-            <p data-aos="fade-up">Haikal Shah ⓒ2024</p>
-            <p data-aos="fade-up">All Rights Reserved</p>
-        </div>
-    </div>
-
-    <div class="hwrap" style="height: 5vh;">
-        <div class="hmove-left">
-            <div class="hitem">☆THANKS FOR CHECKING IN☆</div>
-        </div>
-    </div>
-
-    <script src="script.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="accessibility.js"></script>
 </body>
 </html>
-

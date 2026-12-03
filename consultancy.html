@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>Consultancy — Haikal Shah</title>
+    <script src="experience.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="experience.css">
+    <link rel="stylesheet" href="accessibility.css">
+</head>
+<body>
+    <main class="experience-page">
+        <header class="experience-topbar">
+            <a class="experience-brand" href="index.html">HAIKALSHAH.COM</a>
+            <div class="experience-actions">
+                <button class="experience-theme-toggle" type="button" role="switch" aria-label="Light mode" aria-checked="false" data-theme-toggle>
+                    <span class="experience-theme-label">Dark</span>
+                    <span class="experience-theme-track" aria-hidden="true"><span class="experience-theme-thumb"></span></span>
+                </button>
+                <a class="experience-back" href="index.html#services">Back to services</a>
+            </div>
+        </header>
+        <nav class="experience-breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="index.html#services">Services</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Consultancy</span>
+        </nav>
+        <section class="experience-hero" aria-labelledby="experience-title">
+            <h1 id="experience-title">Consultancy</h1>
+            <p class="experience-organization">Practical guidance for individuals and small businesses</p>
+            <div class="experience-meta"><span>Client work</span><span>Private and confidential</span></div>
+        </section>
+        <div class="experience-layout">
+            <div class="experience-main">
+                <section class="experience-section">
+                    <h2>ABOUT THE SERVICE</h2>
+                    <p>I help individuals and small businesses think through digital presence, technology solutions, and practical business needs.</p>
+                </section>
+                <section class="experience-section">
+                    <h2>Selected experience</h2>
+                    <p>Most of my consultancy work is private and confidential, so I do not share client names or project materials. I have worked with a book publisher and a perfume shop, helping with needs that include digital presence and product packaging. I have also assisted with business registration through SSM.</p>
+                </section>
+            </div>
+        </div>
+        <footer class="experience-footer">
+            <a href="index.html#services">← Back to services</a>
+            <a href="pc-repair.html">Next: PC Repair &amp; Hardware →</a>
+        </footer>
+    </main>
+    <div class="accessibility-widget" data-accessibility-widget>
+        <button class="accessibility-trigger" type="button" aria-label="Open accessibility settings" aria-expanded="false" aria-controls="accessibility-panel" data-accessibility-trigger>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+        <section class="accessibility-panel" id="accessibility-panel" role="region" aria-labelledby="accessibility-panel-title" hidden>
+            <header class="accessibility-panel-header"><h2 id="accessibility-panel-title">Accessibility</h2><button type="button" aria-label="Close accessibility settings" data-accessibility-close>Close</button></header>
+            <div class="accessibility-text-size"><span>Text size</span><div class="accessibility-text-size-controls"><button type="button" aria-label="Decrease text size" data-accessibility-text-decrease>A−</button><output aria-live="polite" data-accessibility-text-scale>100%</output><button type="button" aria-label="Increase text size" data-accessibility-text-increase>A+</button></div></div>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="highContrast">High contrast</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="underlineLinks">Underline links</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="reduceMotion">Reduce motion</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="highlightText">Highlight all text</label>
+            <label class="accessibility-setting"><input type="checkbox" data-accessibility-setting="readerView">Reader view</label>
+            <button class="accessibility-reset" type="button" data-accessibility-reset>Reset accessibility settings</button>
+        </section>
+    </div>
+    <script src="accessibility.js"></script>
+</body>
+</html>
