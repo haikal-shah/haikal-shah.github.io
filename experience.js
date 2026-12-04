@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const initialThemeIsLight = document.documentElement.dataset.theme === "light";
     themeToggle.setAttribute("aria-checked", String(initialThemeIsLight));
     themeToggleLabel.textContent = initialThemeIsLight ? "Light" : "Dark";
+    themeToggle.title = `Switch to ${initialThemeIsLight ? "dark" : "light"} mode`;
 
     themeToggle.addEventListener("click", () => {
         const isLight = document.documentElement.dataset.theme !== "light";
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.dataset.theme = theme;
         themeToggle.setAttribute("aria-checked", String(isLight));
         themeToggleLabel.textContent = isLight ? "Light" : "Dark";
+        themeToggle.title = `Switch to ${isLight ? "dark" : "light"} mode`;
         themeColor.content = isLight ? "#f3f1ed" : "#111111";
 
         try {
@@ -38,6 +40,56 @@ document.addEventListener("DOMContentLoaded", () => {
         const nextButton = gallery.querySelector("[data-gallery-next]");
         const status = gallery.querySelector("[data-gallery-status]");
         let activeIndex = 0;
+        let lastFocusedElement = null;
+        const lightbox = document.createElement("dialog");
+        lightbox.className = "experience-lightbox";
+        lightbox.setAttribute("aria-label", "Enlarged photo");
+
+        const lightboxClose = document.createElement("button");
+        lightboxClose.className = "experience-lightbox-close";
+        lightboxClose.type = "button";
+        lightboxClose.textContent = "Close";
+        lightboxClose.title = "Close enlarged photo";
+
+        const lightboxImage = document.createElement("img");
+        lightbox.append(lightboxClose, lightboxImage);
+        document.body.append(lightbox);
+
+        lightboxClose.addEventListener("click", () => lightbox.close());
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+        lightbox.addEventListener("close", () => {
+            if (lastFocusedElement?.isConnected) {
+                lastFocusedElement.focus();
+            }
+            lastFocusedElement = null;
+        });
+
+        slides.forEach((slide, index) => {
+            const image = slide.querySelector("img");
+            const openButton = document.createElement("button");
+            const hint = image.alt
+                ? `View larger photo: ${image.alt}`
+                : `View larger photo ${index + 1} of ${slides.length}`;
+
+            openButton.className = "experience-gallery-open";
+            openButton.type = "button";
+            openButton.setAttribute("aria-label", hint);
+            openButton.title = hint;
+            image.before(openButton);
+            openButton.append(image);
+
+            openButton.addEventListener("click", () => {
+                lastFocusedElement = openButton;
+                lightboxImage.src = image.currentSrc || image.src;
+                lightboxImage.alt = image.alt;
+                lightbox.showModal();
+                lightboxClose.focus();
+            });
+        });
 
         const updateGallery = () => {
             activeIndex = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));

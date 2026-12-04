@@ -448,12 +448,6 @@
             transform: translateY(0.1rem);
         }
 
-        @media (min-width: 120rem) {
-            .scroll-cue {
-                left: 25%;
-            }
-        }
-
         .hero-copy {
             position: relative;
             z-index: 2;
@@ -547,6 +541,10 @@
 
         .personal-qualities {
             margin: clamp(3rem, 6vw, 5rem) auto 0;
+        }
+
+        .article-directory-callout {
+            margin-top: clamp(2.5rem, 5vw, 4rem);
         }
 
         .personal-qualities h3 {
@@ -797,6 +795,7 @@
             flex-direction: column;
             min-width: 0;
             padding-top: 1.25rem;
+            text-align: center;
         }
 
         .project-card h3,
@@ -818,6 +817,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
+            justify-content: center;
             gap: 0.75rem;
             margin-top: auto;
             padding-top: 1.1rem;
@@ -1085,6 +1085,10 @@
             .about .personal-qualities-copy {
                 margin: 0 auto;
                 text-align: center;
+            }
+
+            .personal-quality-tags {
+                justify-content: center;
             }
         }
 
@@ -1670,7 +1674,7 @@
         </section>
         <section class="about" id="about" aria-labelledby="about-title">
             <div class="about-content">
-                <h2 id="about-title">ABOUT ME</h2>
+                <h2 id="about-title">ABOUT</h2>
                 <p>
                     Currently, I'm a Computer Science undergraduate at UTeM and a Student
                     Research Assistant. I completed a Diploma in Information Technology at MMU.
@@ -1694,8 +1698,8 @@
                     <h3 id="personal-qualities-title">Personal qualities</h3>
                     <div class="personal-qualities-content">
                         <figure class="personal-qualities-polaroid">
-                            <img src="assets/image/HaikalShahComputer.jpg" alt="Haikal at his computer with a shark blanket">
-                            <figcaption>In my "Lab" :p</figcaption>
+                            <img src="assets/image/HaikalShahComputer.jpg" alt="Haikal at his computer with a blahaj">
+                            <figcaption>In my "lab" :p</figcaption>
                         </figure>
                         <div class="personal-qualities-details">
                             <p class="personal-qualities-copy">
@@ -1715,6 +1719,10 @@
                         </div>
                     </div>
                 </section>
+                <div class="article-directory-callout">
+                    <p>Want to learn more about what I do? Explore all my projects, services, and experiences or keep scrolling to read a selection below.</p>
+                    <a class="portfolio-read-more" href="articles.html">Explore all articles</a>
+                </div>
             </div>
         </section>
         <section class="education" id="education" aria-labelledby="education-title">
@@ -1728,13 +1736,13 @@
                         </p>
                         <span class="education-marker" aria-hidden="true"></span>
                         <div class="education-card">
-                            <div class="education-logo" aria-hidden="true">
-                                <img src="assets/logos/UTeMBlueTrimmed.png" alt="">
+                            <div class="education-logo">
+                                <img src="assets/logos/UTeMBlueTrimmed.png" alt="Universiti Teknikal Malaysia Melaka logo">
                             </div>
                             <div class="education-details">
                                 <p class="education-institution">Universiti Teknikal Malaysia Melaka</p>
                                 <h3>Bachelor’s Degree with Honours</h3>
-                                <p class="education-subject">Computer Science</p>
+                                <p class="education-subject">Computer Science, Software Development</p>
                                 <p class="education-period"><time datetime="2024-10">Oct 2024</time> – <time datetime="2027-10">Oct 2027</time> · Expected</p>
                             </div>
                         </div>
@@ -1746,8 +1754,8 @@
                         </p>
                         <span class="education-marker" aria-hidden="true"></span>
                         <div class="education-card">
-                            <div class="education-logo" aria-hidden="true">
-                                <img src="assets/logos/MMUBlack.png" alt="">
+                            <div class="education-logo">
+                                <img src="assets/logos/MMUBlack.png" alt="Multimedia University logo">
                             </div>
                             <div class="education-details">
                                 <p class="education-institution">Multimedia University</p>
@@ -1765,8 +1773,8 @@
                 <h2 id="portfolio-title">PORTFOLIO</h2>
                 <div class="portfolio-list">
                     <article class="portfolio-item">
-                        <figure class="portfolio-polaroid" aria-hidden="true">
-                            <img src="assets/logos/UTeMBlueTrimmed.png" alt="">
+                        <figure class="portfolio-polaroid">
+                            <img src="assets/logos/UTeMBlueTrimmed.png" alt="Universiti Teknikal Malaysia Melaka logo">
                             <figcaption>
                                 <time datetime="2025">2025</time> · <time datetime="2026">2026–Present</time>
                             </figcaption>
@@ -1775,16 +1783,16 @@
                             <p class="portfolio-company">Universiti Teknikal Malaysia Melaka</p>
                             <h3>Student Research Assistant</h3>
                             <p class="portfolio-period">
-                                <time datetime="2025-06">Jun 2025</time> – <time datetime="2025-10">Oct 2025</time> · Contract<br>
-                                <time datetime="2026-04">Apr 2026</time> – Present · Contract
+                                <time datetime="2025-06">Jun 2025</time> – <time datetime="2025-10">Oct 2025</time><br>
+                                <time datetime="2026-04">Apr 2026</time> – Present
                             </p>
                             <p class="portfolio-description">Held two separate contract appointments as a Student Research Assistant at UTeM.</p>
                             <a class="portfolio-read-more" href="research-assistant.html" aria-label="Read more about the Student Research Assistant role at UTeM">Read more</a>
                         </div>
                     </article>
                     <article class="portfolio-item">
-                        <figure class="portfolio-polaroid" aria-hidden="true">
-                            <img src="assets/logos/DSCBlackTransparentTrimmed.png" alt="">
+                        <figure class="portfolio-polaroid">
+                            <img src="assets/logos/DSCBlackTransparentTrimmed.png" alt="Developer Student Clubs UTeM logo">
                             <figcaption><time datetime="2025">2025</time>–<time datetime="2026">2026</time></figcaption>
                         </figure>
                         <div class="portfolio-details">
@@ -1796,8 +1804,8 @@
                         </div>
                     </article>
                     <article class="portfolio-item">
-                        <figure class="portfolio-polaroid" aria-hidden="true">
-                            <img src="assets/logos/FTMKSWEBlackTrimmed.png" alt="">
+                        <figure class="portfolio-polaroid">
+                            <img src="assets/logos/FTMKSWEBlackTrimmed.png" alt="Software Engineering Club, FTMK UTeM logo">
                             <figcaption><time datetime="2025">2025</time>–<time datetime="2026">2026</time></figcaption>
                         </figure>
                         <div class="portfolio-details">
@@ -1809,21 +1817,21 @@
                         </div>
                     </article>
                     <article class="portfolio-item">
-                        <figure class="portfolio-polaroid" aria-hidden="true">
-                            <img src="assets/logos/BillplzBlackTrimmed.png" alt="">
+                        <figure class="portfolio-polaroid">
+                            <img src="assets/logos/BillplzBlackTrimmed.png" alt="Billplz logo">
                             <figcaption><time datetime="2023">2023</time></figcaption>
                         </figure>
                         <div class="portfolio-details">
                             <p class="portfolio-company">Billplz</p>
-                            <h3>Web Developer</h3>
-                            <p class="portfolio-period"><time datetime="2023-08">Aug 2023</time> – <time datetime="2023-10">Oct 2023</time> · Internship</p>
+                            <h3>Web Developer Intern</h3>
+                            <p class="portfolio-period"><time datetime="2023-08">Aug 2023</time> – <time datetime="2023-10">Oct 2023</time></p>
                             <p class="portfolio-description">Completed a three-month Web Developer internship at Billplz in Shah Alam.</p>
                             <a class="portfolio-read-more" href="billplz-internship.html" aria-label="Read more about the Billplz Web Developer internship">Read more</a>
                         </div>
                     </article>
                     <article class="portfolio-item">
-                        <figure class="portfolio-polaroid" aria-hidden="true">
-                            <img src="assets/logos/TEDxMMUBlackTrimmed.png" alt="">
+                        <figure class="portfolio-polaroid">
+                            <img src="assets/logos/TEDxMMUBlackTrimmed.png" alt="TEDxMMU logo">
                             <figcaption><time datetime="2023">2023</time></figcaption>
                         </figure>
                         <div class="portfolio-details">
@@ -1947,12 +1955,14 @@
         const initialThemeIsLight = document.documentElement.dataset.theme === "light";
         themeToggle.setAttribute("aria-checked", String(initialThemeIsLight));
         themeToggleLabel.textContent = initialThemeIsLight ? "Light" : "Dark";
+        themeToggle.title = `Switch to ${initialThemeIsLight ? "dark" : "light"} mode`;
         themeToggle.addEventListener("click", () => {
             const isLight = document.documentElement.dataset.theme !== "light";
             const theme = isLight ? "light" : "dark";
             document.documentElement.dataset.theme = theme;
             themeToggle.setAttribute("aria-checked", String(isLight));
             themeToggleLabel.textContent = isLight ? "Light" : "Dark";
+            themeToggle.title = `Switch to ${isLight ? "dark" : "light"} mode`;
             themeColor.content = isLight ? "#f3f1ed" : "#111111";
 
             try {

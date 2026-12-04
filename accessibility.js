@@ -26,6 +26,23 @@
         "readerView"
     ];
 
+    const addHoverHints = () => {
+        document.querySelectorAll("img[alt], a, button, label, input").forEach((element) => {
+            if (element.hasAttribute("title")) {
+                return;
+            }
+
+            const hint = element.getAttribute("alt")?.trim()
+                || element.getAttribute("aria-label")?.trim()
+                || element.closest("label")?.textContent?.replace(/\s+/g, " ").trim()
+                || element.closest("li")?.textContent?.replace(/\s+/g, " ").trim()
+                || element.textContent?.replace(/\s+/g, " ").trim();
+            if (hint) {
+                element.setAttribute("title", hint);
+            }
+        });
+    };
+
     const loadSettings = () => {
         let savedSettings;
         try {
@@ -157,6 +174,7 @@
         }
     };
 
+    addHoverHints();
     loadSettings();
     applySettings();
 

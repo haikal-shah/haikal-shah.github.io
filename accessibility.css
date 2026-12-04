@@ -204,48 +204,42 @@ html[data-reduce-motion="true"] *::after {
     font-size: 0.9rem !important;
 }
 
-html[data-reader-view="true"] {
-    color-scheme: light;
-    --color-background: #fff;
-    --color-foreground: #111;
-    --color-muted: #222;
-    --color-surface: #fff;
-    --color-ink: #111;
-    --color-image-background: #fff;
-    --color-outline: #666;
-    --color-shadow: transparent;
-    --color-nav-background: #fff;
-    --color-nav-foreground: #111;
-    --color-nav-muted: #111;
-    --color-nav-border: #777;
-    --color-nav-hover: #eee;
+:root[data-reader-view="true"] {
+    --reader-background: #000;
+    --reader-foreground: #fff;
+    --reader-muted: var(--reader-foreground);
+    --reader-border: var(--reader-foreground);
+    --color-nav-background: var(--reader-background);
+    --color-nav-foreground: var(--reader-foreground);
+    --color-nav-muted: var(--reader-muted);
+    --color-nav-border: var(--reader-border);
+    --color-nav-hover: transparent;
     --color-nav-shadow: transparent;
     --color-nav-contact-background: transparent;
-    --color-nav-contact-foreground: #111;
-    --color-contact-surface: transparent;
-    --color-contact-foreground: #111;
-    --color-contact-muted: #222;
-    --color-contact-action-background: transparent;
-    --color-contact-action-foreground: #111;
-    --color-contact-outline: #777;
-    --color-education-card: transparent;
-    --color-toggle-track: #777;
-    --color-hero-foreground: #111;
-    --page-background: #fff;
-    --page-foreground: #111;
-    --page-muted: #222;
-    --page-line: #777;
-    --page-accent: #111;
-    --page-toggle-track: #777;
-    --page-toggle-thumb: #111;
+    --color-nav-contact-foreground: var(--reader-foreground);
+    --color-hero-foreground: var(--reader-foreground);
+    --color-toggle-track: var(--reader-foreground);
+    --page-toggle-track: var(--reader-foreground);
+    --page-toggle-thumb: var(--reader-background);
+}
+
+:root[data-reader-view="true"][data-theme="light"] {
+    --reader-background: #fff;
+    --reader-foreground: #000;
+}
+
+:root[data-reader-view="true"]:not([data-theme="light"]) .organization-logos li,
+:root[data-reader-view="true"]:not([data-theme="light"]) .education-logo,
+:root[data-reader-view="true"]:not([data-theme="light"]) .portfolio-polaroid img {
+    background: #fff;
 }
 
 html[data-reader-view="true"] body {
     width: min(72ch, calc(100% - 2rem));
     min-width: 0;
     margin: 0 auto;
-    background: #fff !important;
-    color: #111 !important;
+    background: var(--reader-background) !important;
+    color: var(--reader-foreground) !important;
     font-family: Georgia, "Times New Roman", serif !important;
     line-height: 1.75;
 }
@@ -277,7 +271,11 @@ html[data-reader-view="true"] .site-nav-links {
 }
 
 html[data-reader-view="true"] .site-nav-links a {
-    color: #111;
+    color: var(--reader-foreground);
+}
+
+html[data-reader-view="true"] .theme-toggle-thumb {
+    background: var(--reader-background);
 }
 
 html[data-reader-view="true"] .site-nav-links .site-nav-contact {
@@ -294,7 +292,7 @@ html[data-reader-view="true"] .hero {
     min-height: 0;
     padding: 2rem 0;
     background: none;
-    color: #111;
+    color: var(--reader-foreground);
 }
 
 html[data-reader-view="true"] .hero-copy {
@@ -302,26 +300,37 @@ html[data-reader-view="true"] .hero-copy {
 }
 
 html[data-reader-view="true"] .hero h1 {
-    color: #111;
+    color: var(--reader-foreground);
     font-size: clamp(2rem, 8vw, 3rem);
     text-align: left;
 }
 
 html[data-reader-view="true"] .hero-location {
-    color: #222;
+    color: var(--reader-muted);
     font-size: 1rem;
     letter-spacing: normal;
     text-transform: none;
 }
 
 html[data-reader-view="true"] .scroll-cue,
-html[data-reader-view="true"] .organization-logos,
-html[data-reader-view="true"] .portfolio-polaroid,
-html[data-reader-view="true"] .education-logo,
+html[data-reader-view="true"] .hero-board-line,
 html[data-reader-view="true"] .education-marker,
-html[data-reader-view="true"] .education-timeline::before,
-html[data-reader-view="true"] img {
+html[data-reader-view="true"] .education-timeline::before {
     display: none !important;
+}
+
+html[data-reader-view="true"] .personal-qualities-polaroid,
+html[data-reader-view="true"] .portfolio-polaroid {
+    padding: 0;
+    transform: none;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+}
+
+html[data-reader-view="true"] .portfolio-polaroid img {
+    padding: 0;
+    background: transparent;
 }
 
 html[data-reader-view="true"] .about,
@@ -334,7 +343,7 @@ html[data-reader-view="true"] .contact {
     min-height: 0;
     padding: 2rem 0;
     background: transparent !important;
-    color: #111 !important;
+    color: var(--reader-foreground) !important;
     text-align: left;
 }
 
@@ -355,7 +364,7 @@ html[data-reader-view="true"] .portfolio h2,
 html[data-reader-view="true"] .projects h2,
 html[data-reader-view="true"] .services h2 {
     margin: 0 0 1rem;
-    color: #111;
+    color: var(--reader-foreground);
     font-size: 1.5rem;
     text-align: left;
 }
@@ -365,7 +374,7 @@ html[data-reader-view="true"] .projects-intro,
 html[data-reader-view="true"] .services-intro {
     max-width: none;
     margin: 0;
-    color: #222;
+    color: var(--reader-muted);
     font-size: 1rem;
     line-height: 1.75;
     text-align: left;
@@ -384,7 +393,7 @@ html[data-reader-view="true"] .education-entry {
 html[data-reader-view="true"] .education-years {
     display: block;
     margin: 0 0 0.5rem;
-    color: #222;
+    color: var(--reader-muted);
     font-size: 1rem;
     text-align: left;
 }
@@ -396,7 +405,7 @@ html[data-reader-view="true"] .contact-content {
     border: 0;
     border-radius: 0;
     background: transparent;
-    color: #111;
+    color: var(--reader-foreground);
 }
 
 html[data-reader-view="true"] .education-details h3,
@@ -404,7 +413,7 @@ html[data-reader-view="true"] .portfolio-details h3,
 html[data-reader-view="true"] .project-card h3,
 html[data-reader-view="true"] .service-card h3 {
     margin: 0.5rem 0;
-    color: #111;
+    color: var(--reader-foreground);
     font-size: 1.15rem;
 }
 
@@ -417,7 +426,7 @@ html[data-reader-view="true"] .portfolio-description,
 html[data-reader-view="true"] .project-card p,
 html[data-reader-view="true"] .service-card p,
 html[data-reader-view="true"] .contact-intro {
-    color: #222;
+    color: var(--reader-muted);
 }
 
 html[data-reader-view="true"] .portfolio-list,
@@ -434,9 +443,9 @@ html[data-reader-view="true"] .service-card {
     margin: 0 0 1.5rem;
     padding: 1rem 0 0;
     border: 0;
-    border-top: 1px solid #777;
+    border-top: 1px solid var(--reader-border);
     background: transparent;
-    color: #111;
+    color: var(--reader-foreground);
     box-shadow: none;
 }
 
@@ -446,7 +455,7 @@ html[data-reader-view="true"] .portfolio-item:nth-child(even) {
 }
 
 html[data-reader-view="true"] .contact h2 {
-    color: #111;
+    color: var(--reader-foreground);
     font-size: 2.5rem;
     line-height: 1.1;
 }
@@ -457,9 +466,9 @@ html[data-reader-view="true"] .contact-actions {
 
 html[data-reader-view="true"] .contact-email,
 html[data-reader-view="true"] .contact-links a {
-    border: 1px solid #777;
+    border: 1px solid var(--reader-border);
     background: transparent;
-    color: #111;
+    color: var(--reader-foreground);
     box-shadow: none;
 }
 
@@ -472,7 +481,7 @@ html[data-reader-view="true"] .experience-page {
 html[data-reader-view="true"] .experience-hero,
 html[data-reader-view="true"] .experience-section,
 html[data-reader-view="true"] .experience-footer {
-    color: #111;
+    color: var(--reader-foreground);
 }
 
 html[data-reader-view="true"] .experience-organization,
@@ -480,7 +489,7 @@ html[data-reader-view="true"] .experience-meta span,
 html[data-reader-view="true"] .experience-section p,
 html[data-reader-view="true"] .experience-section li,
 html[data-reader-view="true"] .experience-footer {
-    color: #222;
+    color: var(--reader-muted);
 }
 
 html[data-reader-view="true"] .experience-theme-toggle,
@@ -489,7 +498,14 @@ html[data-reader-view="true"] .experience-brand,
 html[data-reader-view="true"] .experience-breadcrumbs,
 html[data-reader-view="true"] .experience-breadcrumbs a,
 html[data-reader-view="true"] .experience-footer a {
-    color: #111;
+    color: var(--reader-foreground);
+}
+
+html[data-reader-view="true"] .experience-page a:hover,
+html[data-reader-view="true"] .experience-page a:focus-visible {
+    background: var(--reader-foreground);
+    color: var(--reader-background);
+    text-shadow: none;
 }
 
 @media (max-width: 42rem) {
