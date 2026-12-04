@@ -8,6 +8,24 @@ try {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    const createSvgIcon = (shapes) => {
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNamespace, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+
+        shapes.forEach(({ name, attributes }) => {
+            const shape = document.createElementNS(svgNamespace, name);
+            Object.entries(attributes).forEach(([attribute, value]) => {
+                shape.setAttribute(attribute, value);
+            });
+            svg.append(shape);
+        });
+
+        return svg;
+    };
+
     const themeToggle = document.querySelector("[data-theme-toggle]");
     const themeToggleLabel = themeToggle.querySelector(".experience-theme-label");
     const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -39,6 +57,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const previousButton = gallery.querySelector("[data-gallery-prev]");
         const nextButton = gallery.querySelector("[data-gallery-next]");
         const status = gallery.querySelector("[data-gallery-status]");
+        previousButton.prepend(
+            createSvgIcon([{ name: "path", attributes: { d: "M19 12H5m7-7-7 7 7 7" } }])
+        );
+        nextButton.append(
+            createSvgIcon([{ name: "path", attributes: { d: "M5 12h14m-7-7 7 7-7 7" } }])
+        );
         let activeIndex = 0;
         let lastFocusedElement = null;
         const lightbox = document.createElement("dialog");
@@ -48,8 +72,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const lightboxClose = document.createElement("button");
         lightboxClose.className = "experience-lightbox-close";
         lightboxClose.type = "button";
-        lightboxClose.textContent = "Close";
+        lightboxClose.setAttribute("aria-label", "Close enlarged photo");
         lightboxClose.title = "Close enlarged photo";
+        const closeLabel = document.createElement("span");
+        closeLabel.textContent = "Close";
+        lightboxClose.append(
+            createSvgIcon([{ name: "path", attributes: { d: "M6 6l12 12M18 6 6 18" } }]),
+            closeLabel
+        );
 
         const lightboxImage = document.createElement("img");
         lightbox.append(lightboxClose, lightboxImage);
@@ -79,8 +109,20 @@ document.addEventListener("DOMContentLoaded", () => {
             openButton.type = "button";
             openButton.setAttribute("aria-label", hint);
             openButton.title = hint;
+            const zoomControl = document.createElement("span");
+            zoomControl.className = "experience-gallery-zoom";
+            zoomControl.setAttribute("aria-hidden", "true");
+            const zoomLabel = document.createElement("span");
+            zoomLabel.textContent = "Zoom in";
+            zoomControl.append(
+                createSvgIcon([
+                    { name: "circle", attributes: { cx: "10.5", cy: "10.5", r: "6.5" } },
+                    { name: "path", attributes: { d: "m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" } }
+                ]),
+                zoomLabel
+            );
             image.before(openButton);
-            openButton.append(image);
+            openButton.append(image, zoomControl);
 
             openButton.addEventListener("click", () => {
                 lastFocusedElement = openButton;
