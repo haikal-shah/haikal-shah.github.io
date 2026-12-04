@@ -1182,13 +1182,34 @@
 
             .hero-board-line {
                 bottom: -1rem;
-                gap: 0.15rem;
-                padding: 0 0.75rem;
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+                gap: 0;
+                padding: 0 0.25rem;
+            }
+
+            .hero-board-line .hero-board-repeat {
+                display: block;
+                grid-row: 1;
+                top: 1.5rem;
+            }
+
+            .hero-board-line img:not(.hero-board-repeat) {
+                grid-row: 2;
+                top: -1.5rem;
             }
 
             .hero-board-line img {
-                width: calc((100vw - 1rem) / 7 + 0.35rem);
+                width: clamp(4rem, 18vw, 6.5rem);
+                max-height: 22vh;
             }
+
+            .hero-board-line img:nth-child(8) { transform: rotate(7deg) translateY(0.5rem); }
+            .hero-board-line img:nth-child(9) { transform: rotate(-6deg) translateY(0.25rem); }
+            .hero-board-line img:nth-child(10) { transform: rotate(5deg) translateY(0.75rem); }
+            .hero-board-line img:nth-child(11) { transform: rotate(-8deg) translateY(0.5rem); }
+            .hero-board-line img:nth-child(12) { transform: rotate(6deg) translateY(1rem); }
+            .hero-board-line img:nth-child(13) { transform: rotate(-5deg) translateY(0.25rem); }
+            .hero-board-line img:nth-child(14) { transform: rotate(8deg) translateY(0.75rem); }
 
             .scroll-cue {
                 bottom: 0.75rem;
@@ -1652,13 +1673,13 @@
                 <img src="assets/image/microcontrollers/MircoBit.png" alt="">
                 <img src="assets/image/microcontrollers/RasPi4.png" alt="">
                 <img src="assets/image/microcontrollers/RekaBit.png" alt="">
-                <img class="hero-board-repeat" src="assets/image/microcontrollers/ArduinoUnoR3.png" alt="">
-                <img class="hero-board-repeat" src="assets/image/microcontrollers/ESP-12F.png" alt="">
-                <img class="hero-board-repeat" src="assets/image/microcontrollers/ESP32.png" alt="">
-                <img class="hero-board-repeat" src="assets/image/microcontrollers/MakerUno.png" alt="">
-                <img class="hero-board-repeat" src="assets/image/microcontrollers/MircoBit.png" alt="">
-                <img class="hero-board-repeat" src="assets/image/microcontrollers/RasPi4.png" alt="">
                 <img class="hero-board-repeat" src="assets/image/microcontrollers/RekaBit.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/RasPi4.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/MircoBit.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/MakerUno.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/ESP32.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/ESP-12F.png" alt="">
+                <img class="hero-board-repeat" src="assets/image/microcontrollers/ArduinoUnoR3.png" alt="">
             </div>
             <div class="hero-copy">
                 <h1>HAIKAL SHAH</h1>
